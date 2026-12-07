@@ -36,6 +36,7 @@
 
   const CLASS_COLORS = {
     US_TREASURY: "#0284c7",
+    CORPORATE_BOND: "#0ea5e9",
     MUNI_BOND: "#0d9488",
     PRIVATE_CREDIT: "#059669",
     US_EQUITY_ETF: "#2563eb",
@@ -48,12 +49,13 @@
 
   const CLASS_ROLE = {
     US_TREASURY: "Sovereign Safety / Duration & Inflation Hedge",
+    CORPORATE_BOND: "Broad / Corporate Fixed Income Yield",
     MUNI_BOND: "Federal Tax-Free Fixed Income",
     PRIVATE_CREDIT: "Cash / Bank Credit & Short Yield",
     US_EQUITY_ETF: "Core U.S. Equity Growth",
     INTL_EQUITY_ETF: "Global Geographic Diversification",
     REIT: "Listed Real Estate / Dividend Income",
-    COMMODITIES: "Store of Value / Macro Hedge",
+    COMMODITIES: "Store of Value / Inflation & Macro Hedge",
     REAL_ESTATE: "Physical Real Asset / Rental Cash Flow",
     INDIVIDUAL_STOCK: "Single-Company Equity",
   };
@@ -129,6 +131,14 @@
       style: "currency",
       currency: "USD",
       maximumFractionDigits: 0,
+    });
+
+  const fmtPriceUSD = (v) =>
+    Number(v).toLocaleString("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
     });
 
   const fmtDateUS = (isoStr) => {
@@ -904,6 +914,7 @@
       assets = assets.filter(
         (a) =>
           a.asset_class === "US_TREASURY" ||
+          a.asset_class === "CORPORATE_BOND" ||
           a.asset_class === "MUNI_BOND" ||
           a.asset_class === "PRIVATE_CREDIT"
       );
@@ -940,8 +951,12 @@
     assets.sort((a, b) => {
       const va = a[col];
       const vb = b[col];
-      if (typeof va === "string") return va.localeCompare(vb, "en-US") * asc;
-      return (Number(va) - Number(vb)) * asc;
+      if (typeof va === "string" || typeof vb === "string") {
+        return String(va || "").localeCompare(String(vb || ""), "en-US") * asc;
+      }
+      const na = va === null || va === undefined ? -1 : Number(va);
+      const nb = vb === null || vb === undefined ? -1 : Number(vb);
+      return (na - nb) * asc;
     });
 
     document.querySelectorAll("#assets-table thead th").forEach((th) => {
@@ -953,7 +968,7 @@
 
     const tbody = document.getElementById("assets-tbody");
     if (!assets.length) {
-      tbody.innerHTML = `<tr><td colspan="19" style="text-align:center;padding:18px;color:#64748b">No assets matched "${STATE.searchQuery}".</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:18px;color:#64748b">No assets matched "${STATE.searchQuery}".</td></tr>`;
       return;
     }
     tbody.innerHTML = assets
@@ -967,10 +982,17 @@
         const extraSub = a.current_yield_label
           ? `${a.asset_id} • <span style="color:#059669;font-weight:600">Current: ${a.current_yield_label}</span> • Tax ${taxPct}%`
           : `${a.asset_id} • Tax ${taxPct}%`;
+        const priceCell =
+          a.latest_price !== null && a.latest_price !== undefined
+            ? `<strong>${fmtPriceUSD(a.latest_price)}</strong>${a.latest_price_date ? `<br><small style="color:#64748b">${fmtDateUS(a.latest_price_date)}</small>` : ""}`
+            : a.current_yield_label
+              ? `<span style="color:#059669;font-weight:600">${a.current_yield_label}</span>`
+              : `<span style="color:#94a3b8">Manual</span>`;
         return `
           <tr>
             <td><strong>${a.name}</strong><br><small style="color:#64748b">${extraSub}</small></td>
             <td><span class="class-pill">${a.asset_class}</span></td>
+            <td class="num">${priceCell}</td>
             <td class="num">${a.months_history}</td>
             <td class="num">${fmtPct(a.nominal_return_aa)}</td>
             <td class="num">${fmtPct(a.net_return_aa)}</td>

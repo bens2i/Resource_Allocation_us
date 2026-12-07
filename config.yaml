@@ -1,4 +1,4 @@
-window_years: 20
+window_years: 35
 base_currency: "USD"
 cache_ttl_hours: 24
 risk_free_tax_rate: 0.22
@@ -10,11 +10,11 @@ monte_carlo:
   seed: 42
 
 fred_series:
-  cpi: "CPIAUCSL"           # US CPI-U All Urban Consumers (Monthly Index)
-  core_pce: "PCEPILFE"      # Core PCE Price Index (Monthly Index, Fed's preferred gauge)
-  fed_funds: "DFF"          # Effective Federal Funds Rate (Daily annualized %)
-  tbill_3m: "DTB3"          # 3-Month US Treasury Bill Secondary Market Rate (Daily annualized %)
-  treasury_10y: "DGS10"     # 10-Year US Treasury Constant Maturity Yield (Daily annualized %)
+  cpi: "CPIAUCSL"           # US CPI-U All Urban Consumers (Monthly Index, since 1947)
+  core_pce: "PCEPILFE"      # Core PCE Price Index (Monthly Index, since 1959)
+  fed_funds: "DFF"          # Effective Federal Funds Rate (Daily annualized %, since 1954)
+  tbill_3m: "DTB3"          # 3-Month US Treasury Bill Secondary Market Rate (Daily %, since 1954)
+  treasury_10y: "DGS10"     # 10-Year US Treasury Constant Maturity Yield (Daily %, since 1962)
 
 treasury_cash_asset:
   asset_id: "US_TBILL_3M"
@@ -26,6 +26,18 @@ treasury_cash_asset:
 market_tickers:
   - ticker: "SPY"
     name: "SPDR S&P 500 ETF (U.S. Large Cap)"
+    asset_class: "US_EQUITY_ETF"
+    currency: "USD"
+    liquidity_days: 2
+    tax_rate: 0.15
+  - ticker: "VTI"
+    name: "Vanguard Total Stock Market ETF (All-Cap U.S.)"
+    asset_class: "US_EQUITY_ETF"
+    currency: "USD"
+    liquidity_days: 2
+    tax_rate: 0.15
+  - ticker: "MDY"
+    name: "SPDR S&P MidCap 400 ETF (U.S. Mid Cap)"
     asset_class: "US_EQUITY_ETF"
     currency: "USD"
     liquidity_days: 2
@@ -84,6 +96,24 @@ market_tickers:
     currency: "USD"
     liquidity_days: 2
     tax_rate: 0.22
+  - ticker: "AGG"
+    name: "iShares Core U.S. Aggregate Bond ETF (Total Bond)"
+    asset_class: "CORPORATE_BOND"
+    currency: "USD"
+    liquidity_days: 2
+    tax_rate: 0.22
+  - ticker: "LQD"
+    name: "iShares Investment Grade Corporate Bond ETF"
+    asset_class: "CORPORATE_BOND"
+    currency: "USD"
+    liquidity_days: 2
+    tax_rate: 0.22
+  - ticker: "HYG"
+    name: "iShares High Yield Corporate Bond ETF"
+    asset_class: "CORPORATE_BOND"
+    currency: "USD"
+    liquidity_days: 2
+    tax_rate: 0.22
   - ticker: "MUB"
     name: "iShares National Muni Bond ETF (Federal Tax-Free)"
     asset_class: "MUNI_BOND"
@@ -98,6 +128,12 @@ market_tickers:
     tax_rate: 0.22
   - ticker: "GLD"
     name: "SPDR Gold Shares ETF"
+    asset_class: "COMMODITIES"
+    currency: "USD"
+    liquidity_days: 2
+    tax_rate: 0.22
+  - ticker: "DBC"
+    name: "Invesco DB Commodity Index Tracking Fund"
     asset_class: "COMMODITIES"
     currency: "USD"
     liquidity_days: 2

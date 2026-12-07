@@ -139,6 +139,10 @@ def align_all_assets(
         if ticker not in market_data:
             raise ValueError(f"Missing market data for '{ticker}'.")
         m_df = market_data[ticker]
+        m_sorted = m_df["adj_close"].astype(float).sort_index().dropna()
+        latest_price = float(m_sorted.iloc[-1]) if not m_sorted.empty else None
+        latest_price_date = str(m_sorted.index[-1].date()) if not m_sorted.empty else None
+
         m_ret = _daily_price_to_monthly_return(m_df["adj_close"])
         m_ret = m_ret.reindex(macro_idx).dropna()
 
@@ -156,6 +160,8 @@ def align_all_assets(
             "tax_rate": float(item["tax_rate"]),
             "source": "MARKET",
             "months_history": int(len(m_ret)),
+            "latest_price": latest_price,
+            "latest_price_date": latest_price_date,
             "methodology_note": None,
         }
 

@@ -18,11 +18,11 @@ from src.config_loader import load_config, validate_config
 
 def test_load_project_config_valid():
     cfg = load_config()
-    assert cfg["window_years"] == 20
+    assert cfg["window_years"] >= 20
     assert cfg["base_currency"] == "USD"
     assert cfg["risk_free_tax_rate"] == pytest.approx(0.22)
     assert cfg["benchmark_asset_id"] == "SPY"
-    assert len(cfg["market_tickers"]) >= 12
+    assert len(cfg["market_tickers"]) >= 18
 
 
 def test_validate_config_rejects_invalid_class():

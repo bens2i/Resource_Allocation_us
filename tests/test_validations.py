@@ -125,12 +125,15 @@ def test_exported_artifacts_valid_json_and_csv():
         assert key in payload
     assert payload["metadata"]["base_currency"] == "USD"
     assets_map = {a["asset_id"]: a for a in payload["assets"]}
-    assert "SPY" in assets_map
+    assert "SPY" in assets_map and assets_map["SPY"].get("latest_price", 0) > 0
+    assert "VTI" in assets_map and assets_map["VTI"].get("latest_price", 0) > 0
+    assert "AGG" in assets_map and assets_map["AGG"].get("latest_price", 0) > 0
     assert "US_TBILL_3M" in assets_map
     assert "MUB" in assets_map and assets_map["MUB"]["tax_rate"] == 0.0
     assert "GLD" in assets_map
     assert "VNQ" in assets_map
     assert "RESIDENTIAL_REAL_ESTATE" in assets_map
+    assert assets_map["SPY"]["months_history"] >= 350
 
     assert set(payload["regimes"].keys()) == {"with_real_estate", "without_real_estate"}
     for regime in ("with_real_estate", "without_real_estate"):

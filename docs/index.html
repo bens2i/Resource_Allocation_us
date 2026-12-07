@@ -16,7 +16,7 @@
     <div class="container topbar-inner">
       <div class="brand">
         <h1>U.S. Capital Allocation, Risk &amp; Life-Cycle FIRE</h1>
-        <p class="subtitle" id="meta-subtitle">Loading up to 20 years of U.S. macroeconomic &amp; ETF data...</p>
+        <p class="subtitle" id="meta-subtitle">Loading up to 35 years of U.S. macroeconomic &amp; ETF data...</p>
       </div>
       <div class="header-controls">
         <div class="regime-switch-wrap">
@@ -57,13 +57,13 @@
             This open-source dashboard translates institutional quantitative allocation tools into plain English, helping U.S. investors move beyond chasing "last year's winner" toward a disciplined framework of <strong>risk × after-tax real return above CPI inflation</strong>.
           </p>
           <p>
-            Powered by up to <strong>20 years of public U.S. data</strong> (Federal Reserve FRED &amp; broad index ETFs), you can compare core asset classes, explore efficient portfolios optimized across five efficiency ratios (highlighting the <strong>Omega Ratio</strong>), build and stress-test your own portfolio — with or without physical rental real estate — run 2,000 correlated <strong>Monte Carlo</strong> paths, and model <strong>Financial Independence (FIRE)</strong> using an empirical U.S. life-cycle spending curve.
+            Powered by up to <strong>35 years of public U.S. data</strong> (Federal Reserve FRED &amp; 19 broad index ETFs — including the 2000–2002 dot-com crash, 2008 GFC, 2020 COVID, and 2022–2026 inflation cycle), you can compare core asset classes, explore efficient portfolios optimized across five efficiency ratios (highlighting the <strong>Omega Ratio</strong>), build and stress-test your own portfolio — with or without physical rental real estate — run 2,000 correlated <strong>Monte Carlo</strong> paths, and model <strong>Financial Independence (FIRE)</strong> using an empirical U.S. life-cycle spending curve.
           </p>
         </div>
         <div class="hero-pillars">
           <div class="hero-pillar">
             <strong>📊 Risk × After-Tax Real Return</strong>
-            <span>Compare 20 years of history net of U.S. taxable rates (15% LTCG / 22% ordinary / 0% munis) and CPI inflation.</span>
+            <span>Compare up to 35 years of history net of U.S. taxable rates (15% LTCG / 22% ordinary / 0% munis) and CPI inflation.</span>
           </div>
           <div class="hero-pillar">
             <strong>⚖️ Efficient Frontiers &amp; Monte Carlo</strong>
@@ -94,15 +94,15 @@
             <label class="control-label" for="months-slider">
               Historical Analysis Window (Scatter Plot &amp; Comparison Table)
             </label>
-            <span class="window-pill" id="months-window-label">240 months (20 years)</span>
+            <span class="window-pill" id="months-window-label">420 months (35 years)</span>
           </div>
-          <input type="range" id="months-slider" class="range-slider" min="12" max="240" step="1" value="240" />
+          <input type="range" id="months-slider" class="range-slider" min="12" max="420" step="1" value="420" />
           <div class="range-marks">
             <span>12m (1y)</span>
             <span>60m (5y)</span>
             <span>120m (10y)</span>
-            <span>180m (15y)</span>
-            <span>240m (20y / Max)</span>
+            <span>240m (20y)</span>
+            <span>420m (35y / Max)</span>
           </div>
         </div>
         <div class="toolbar-group">
@@ -112,8 +112,8 @@
             <button type="button" class="mini-tab" data-months="36">36m</button>
             <button type="button" class="mini-tab" data-months="60">60m</button>
             <button type="button" class="mini-tab" data-months="120">120m (10y)</button>
-            <button type="button" class="mini-tab" data-months="180">180m</button>
-            <button type="button" class="mini-tab active" data-months="240">240m (20y)</button>
+            <button type="button" class="mini-tab" data-months="240">240m (20y)</button>
+            <button type="button" class="mini-tab active" data-months="420">Max (35y)</button>
           </div>
         </div>
       </div>
@@ -146,7 +146,7 @@
               type="search"
               id="asset-search-input"
               class="input-field"
-              placeholder="🔍 Search asset, ticker, or class (e.g., SPY, QQQ, TIP, TLT, MUB, VNQ, GLD, Real Estate)..."
+              placeholder="🔍 Search asset, ticker, or class (e.g., SPY, VTI, QQQ, AGG, LQD, HYG, TIP, TLT, MUB, VNQ, GLD, DBC)..."
               autocomplete="off"
             />
           </div>
@@ -164,6 +164,7 @@
               <tr>
                 <th data-sort="name" title="Asset name and ticker symbol">Asset</th>
                 <th data-sort="asset_class" title="Asset class category">Class</th>
+                <th data-sort="latest_price" class="num" title="Latest closing market price (USD) or live yield">Price</th>
                 <th data-sort="months_history" class="num" title="Months of history in selected window">Months</th>
                 <th data-sort="nominal_return_aa" class="num" title="Pre-tax annualized total return (CAGR)">Nom. Ret.</th>
                 <th data-sort="net_return_aa" class="num" title="After-tax annualized return (15% LTCG / 22% Ord. / 0% Muni)">After-Tax</th>
@@ -326,7 +327,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h3>Historical Correlation Matrix (Real Monthly Returns — up to 20 years)</h3>
+            <h3>Historical Correlation Matrix (Real Monthly Returns — up to 35 years)</h3>
             <p class="card-desc">Low or negative correlations (blue) deliver stronger diversification during market drawdowns.</p>
           </div>
           <a href="educational.html#frontier-profiles" class="edu-link-sm">📖 How to read?</a>

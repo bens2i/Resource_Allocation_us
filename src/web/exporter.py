@@ -85,6 +85,10 @@ def build_web_payload(
         aid = rec["asset_id"]
         meta_a = assets_meta[aid]
         rec["tax_rate"] = float(meta_a["tax_rate"])
+        if meta_a.get("latest_price") is not None:
+            rec["latest_price"] = round(float(meta_a["latest_price"]), 2)
+        if meta_a.get("latest_price_date"):
+            rec["latest_price_date"] = str(meta_a["latest_price_date"])
         if meta_a.get("current_yield_label"):
             rec["current_yield_label"] = str(meta_a["current_yield_label"])
         if meta_a.get("methodology_note"):

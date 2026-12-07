@@ -1,6 +1,6 @@
 # U.S. Capital Allocation, Risk & Life-Cycle FIRE Dashboard
 
-A 100% deterministic, zero-backend JAMstack quantitative finance dashboard built for the **U.S. market**, combining up to 20 years of public **FRED** macroeconomic data and **Yahoo Finance** ETF total returns with institutional risk/efficiency metrics, multi-criterion portfolio optimization, Cholesky Monte Carlo simulations, and a browser-only **Life-Cycle FIRE Simulator**.
+A 100% deterministic, zero-backend JAMstack quantitative finance dashboard built for the **U.S. market**, combining up to **35 years** (1991–2026) of public **FRED** macroeconomic data and **Yahoo Finance** ETF total returns with institutional risk/efficiency metrics, multi-criterion portfolio optimization, Cholesky Monte Carlo simulations, and a browser-only **Life-Cycle FIRE Simulator**.
 
 > **Disclaimer:** Strictly for educational and statistical purposes. Not investment, financial, or tax advice.
 
@@ -8,8 +8,8 @@ A 100% deterministic, zero-backend JAMstack quantitative finance dashboard built
 
 1. **Tab 1 — U.S. Macro Snapshot & Asset Comparison:**
    - Live macro KPI cards from FRED: **CPI-U (12m YoY)**, **Core PCE (12m Fed Gauge)**, **Effective Fed Funds Rate (EFFR)**, **3-Month T-Bill Yield**, **10-Year Treasury Yield (with 10Y–3M spread)**, and **Real Risk-Free Rate (Fisher)**.
-   - 17 core assets spanning U.S. Equities (`SPY`, `IWM`, `QQQ`, `VYM`), International Equities (`EFA`, `EEM`), U.S. Treasuries & TIPS (`US_TBILL_3M`, `SHY`, `IEF`, `TLT`, `TIP`), Federal Tax-Free Munis (`MUB`), U.S. REITs (`VNQ`), Gold (`GLD`), Residential Rental Real Estate, High-Yield Savings, and Brokered CD / Private Credit.
-   - Interactive trailing window slider (`12m` to `240m`), scatter plot, searchable/sortable metrics table featuring **Omega Ratio (Ω)**, Sharpe, Sortino, Treynor (vs. S&P 500), and Modigliani M².
+   - 23 core assets spanning U.S. Equities (`SPY`, `VTI`, `MDY`, `IWM`, `QQQ`, `VYM`), International Equities (`EFA`, `EEM`), U.S. Treasuries & TIPS (`US_TBILL_3M`, `SHY`, `IEF`, `TLT`, `TIP`), Broad/Corporate Bonds (`AGG`, `LQD`, `HYG`), Federal Tax-Free Munis (`MUB`), U.S. REITs (`VNQ`), Commodities (`GLD`, `DBC`), Residential Rental Real Estate, High-Yield Savings, and Brokered CD / Private Credit.
+   - Interactive trailing window slider (`12m` to `420m` / 35y), live closing `Price` column, scatter plot, searchable/sortable metrics table featuring **Omega Ratio (Ω)**, Sharpe, Sortino, Treynor (vs. S&P 500), and Modigliani M².
 2. **Tab 2 — Optimal Allocation & Adaptive Efficient Frontier:**
    - Global regime toggle: **`With Real Estate`** vs. **`Without Real Estate`**.
    - Live client-side Real Estate assumptions editor (gross rental yield, appreciation, vacancy/expenses, tax rate, volatility).

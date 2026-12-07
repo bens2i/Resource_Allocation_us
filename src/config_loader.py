@@ -10,6 +10,7 @@ import yaml
 ALLOWED_CLASSES: frozenset[str] = frozenset(
     {
         "US_TREASURY",
+        "CORPORATE_BOND",
         "MUNI_BOND",
         "PRIVATE_CREDIT",
         "US_EQUITY_ETF",
