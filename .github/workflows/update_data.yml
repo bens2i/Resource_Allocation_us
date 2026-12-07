@@ -34,6 +34,8 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run data collection, risk analytics, optimization & export pipeline
+        env:
+          FORCE_REFRESH: "1"
         run: python src/main.py
 
       - name: Run pytest validation suite

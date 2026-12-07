@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -36,6 +37,9 @@ def run_pipeline(root_dir: Path | None = None) -> dict:
 
     logger.info("1/6 Loading and validating configuration (%s)...", config_path)
     config = load_config(config_path)
+    if os.getenv("FORCE_REFRESH", "").strip().lower() in ("1", "true", "yes"):
+        logger.info("FORCE_REFRESH enabled: forcing incremental refresh against live sources (cache fallback preserved).")
+        config["cache_ttl_hours"] = 0
     rf_tax = float(config["risk_free_tax_rate"])
     bench_id = str(config["benchmark_asset_id"])
 
