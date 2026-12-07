@@ -99,6 +99,9 @@ def build_web_payload(
         reg = opt_results[regime]
         cov_mat = reg.get("cov_monthly_matrix")
         mu_map = reg.get("mu_monthly_map")
+        mc_reg = monte_carlo_results[regime]
+        mc_default = {k: v for k, v in mc_reg.items() if k != "_by_index"}
+        mc_by_index = mc_reg.get("_by_index", {})
         regimes_payload[regime] = {
             "eligible_assets": reg["eligible_assets"],
             "rf_real_aa": float(reg["rf_real_aa"]),
@@ -111,7 +114,8 @@ def build_web_payload(
             "efficient_frontier": reg["efficient_frontier"],
             "theoretical_frontier": reg.get("theoretical_frontier", []),
             "correlation_matrix": reg["correlation_matrix"],
-            "monte_carlo": monte_carlo_results[regime],
+            "monte_carlo": mc_default,
+            "monte_carlo_by_index": mc_by_index,
         }
 
     monthly_series: dict[str, Any] | None = None

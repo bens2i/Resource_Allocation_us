@@ -140,6 +140,13 @@ def test_exported_artifacts_valid_json_and_csv():
         reg = payload["regimes"][regime]
         assert set(reg["portfolios"].keys()) == {"conservative", "balanced", "aggressive"}
         assert set(reg["monte_carlo"].keys()) == {"conservative", "balanced", "aggressive"}
+        assert set(reg.get("monte_carlo_by_index", {}).keys()) == {
+            "omega",
+            "sharpe",
+            "sortino",
+            "treynor",
+            "modigliani",
+        }
         assert set(reg["optimizations_by_index"].keys()) == {
             "omega",
             "sharpe",

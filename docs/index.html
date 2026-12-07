@@ -430,6 +430,25 @@
         </div>
       </div>
 
+      <div class="card index-selector-card">
+        <div class="index-selector-top">
+          <div>
+            <span class="control-label">Optimization Criterion Simulated (Synced with Tabs 2 &amp; 3)</span>
+            <div class="mini-tabs index-tabs" id="opt-index-tabs-tab4">
+              <button type="button" class="mini-tab active" data-opt-index="omega">⭐ Omega (Ω)</button>
+              <button type="button" class="mini-tab" data-opt-index="sharpe">Sharpe</button>
+              <button type="button" class="mini-tab" data-opt-index="sortino">Sortino</button>
+              <button type="button" class="mini-tab" data-opt-index="treynor">Treynor</button>
+              <button type="button" class="mini-tab" data-opt-index="modigliani">Modigliani (M²)</button>
+            </div>
+          </div>
+          <a href="educational.html#efficiency-ratios" class="edu-link-sm">📖 Compare criteria →</a>
+        </div>
+        <div class="index-when-box" id="mc-active-portfolio-summary">
+          Loading simulated portfolio details...
+        </div>
+      </div>
+
       <div class="toolbar-card">
         <div class="toolbar-group">
           <span class="control-label">Projected Portfolio</span>
@@ -449,7 +468,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h3>Monte Carlo Wealth Cone (Real USD — P10 to P90)</h3>
+              <h3 id="mc-cone-title">Monte Carlo Wealth Cone (Real USD — P10 to P90)</h3>
               <p class="card-desc">2,000 correlated future paths (Cholesky decomposition) in constant inflation-adjusted purchasing power.</p>
             </div>
             <a href="educational.html#monte-carlo" class="edu-link-sm">📖 Percentiles</a>
@@ -460,8 +479,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h3>Probability of Negative Real Return by Year</h3>
-              <p class="card-desc">Chance of finishing each horizon below starting purchasing power (short-term volatility vs. long-term compounding).</p>
+              <h3>Probability of Trailing CPI Inflation by Year (Real Loss)</h3>
+              <p class="card-desc">Chance of finishing each horizon <strong>below CPI inflation</strong> (loss of purchasing power, <em>not</em> necessarily nominal dollar loss).</p>
             </div>
             <a href="educational.html#monte-carlo" class="edu-link-sm">📖 Learn more</a>
           </div>
@@ -472,8 +491,8 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h3>Real Wealth Convergence Table by Time Horizon</h3>
-            <p class="card-desc">Probability of real loss and projected wealth percentiles across horizons.</p>
+            <h3 id="mc-table-title">Real Wealth Convergence Table by Time Horizon</h3>
+            <p class="card-desc">Probability of <strong>trailing CPI inflation (real loss, not nominal $)</strong> and projected inflation-adjusted wealth percentiles for the selected optimization criterion.</p>
           </div>
         </div>
         <div class="table-responsive">
@@ -481,9 +500,9 @@
             <thead>
               <tr>
                 <th>Horizon</th>
-                <th class="num">Loss Prob. (Conservative)</th>
-                <th class="num">Loss Prob. (Balanced)</th>
-                <th class="num">Loss Prob. (Aggressive)</th>
+                <th class="num" title="Probability of finishing below CPI inflation (real purchasing power loss)">Prob. &lt; CPI (Conservative)</th>
+                <th class="num" title="Probability of finishing below CPI inflation (real purchasing power loss)">Prob. &lt; CPI (Balanced)</th>
+                <th class="num" title="Probability of finishing below CPI inflation (real purchasing power loss)">Prob. &lt; CPI (Aggressive)</th>
                 <th class="num">Real Median (Selected)</th>
                 <th class="num">P10 Real (Pessimistic)</th>
                 <th class="num">P90 Real (Optimistic)</th>
@@ -492,6 +511,9 @@
             <tbody id="mc-prob-tbody"></tbody>
           </table>
         </div>
+        <p class="compact-footnote">
+          * <strong>Real vs. Nominal Loss:</strong> Percentages measure the probability of <em>losing purchasing power relative to U.S. CPI inflation</em> (after-tax real return &lt; 0%), not necessarily losing nominal dollars. Because U.S. safe yields historically sit close to CPI after federal taxes, short-term (1–3y) real loss probabilities are structurally higher than nominal dollar loss probabilities.
+        </p>
       </div>
     </section>
 

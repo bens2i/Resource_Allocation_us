@@ -1756,11 +1756,34 @@
   // ---------------------------------------------------------------------------
   function renderArea3() {
     const reg = getActiveRegimeData();
-    const mcAll = reg.monte_carlo;
+    const optBundle = getActiveOptBundle();
+    const mcAll = (reg.monte_carlo_by_index && reg.monte_carlo_by_index[STATE.optIndex]) || reg.monte_carlo;
     const mc = mcAll[STATE.area3Port];
+    const selPort = optBundle.portfolios[STATE.area3Port];
     const scale = STATE.mcInitialCapital / (mc.base_wealth || 100);
     const years = mc.years;
     const p = mc.percentiles;
+
+    const coneTitle = document.getElementById("mc-cone-title");
+    if (coneTitle) {
+      coneTitle.textContent = `Monte Carlo Wealth Cone — ${PORT_LABELS[STATE.area3Port]} (${optBundle.title})`;
+    }
+    const tableTitle = document.getElementById("mc-table-title");
+    if (tableTitle) {
+      tableTitle.textContent = `Real Wealth Convergence Table — Optimized via ${optBundle.title}`;
+    }
+    const summaryBox = document.getElementById("mc-active-portfolio-summary");
+    if (summaryBox && selPort) {
+      const topWeights = Object.entries(selPort.weights || {})
+        .filter(([, w]) => w >= 0.01)
+        .sort((a, b) => b[1] - a[1])
+        .map(([aid, w]) => `${aid} (${fmtPct(w, 1)})`)
+        .join(" + ");
+      summaryBox.innerHTML =
+        `<strong>Simulating ${PORT_LABELS[STATE.area3Port]} via ${optBundle.title}:</strong> ` +
+        `Expected Real Return <strong>${fmtPct(selPort.real_return_aa)} p.a.</strong> • Vol <strong>${fmtPct(selPort.volatility_aa)}</strong><br>` +
+        `<span style="font-size:0.79rem;color:#4c1d95">Weights: ${topWeights}</span>`;
+    }
 
     const p10 = p.p10.map((v) => v * scale);
     const p25 = p.p25.map((v) => v * scale);
@@ -2353,6 +2376,7 @@
         STATE.optIndex = btn.dataset.optIndex;
         syncMiniTabs("opt-index-tabs", STATE.optIndex, "optIndex");
         syncMiniTabs("opt-index-tabs-tab3", STATE.optIndex, "optIndex");
+        syncMiniTabs("opt-index-tabs-tab4", STATE.optIndex, "optIndex");
         renderActiveTab();
       });
     });
