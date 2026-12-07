@@ -23,15 +23,15 @@
   };
 
   const PORT_LABELS = {
-    conservative: "Conservative (Target Vol 3.5%)",
-    balanced: "Balanced (Target Vol 8.5%)",
-    aggressive: "Aggressive (Target Vol 14.5%)",
+    conservative: "Conservative (Target Vol 3.8%)",
+    balanced: "Balanced (Target Vol 8.8%)",
+    aggressive: "Aggressive (Target Vol 14.8%)",
   };
 
   const PORT_DESCRIPTIONS = {
-    conservative: "Low drawdown profile (~3.5% p.a. vol) — capital preservation anchored in U.S. Treasuries, TIPS, and Munis.",
-    balanced: "Balanced real growth (~8.5% p.a. vol) — blends U.S. & Int'l equities with Treasuries, Gold, and real assets.",
-    aggressive: "Long-term compounding (~14.5% p.a. vol) — equity-heavy growth allocation built for 10–20+ year horizons.",
+    conservative: "Low drawdown profile (~3.8% p.a. vol) — inflation-beating preservation anchored in U.S. Treasuries, Munis & defensive assets.",
+    balanced: "Balanced real growth (~8.8% p.a. vol) — blends U.S. & Int'l equities with Treasuries, Gold, and real assets.",
+    aggressive: "Long-term compounding (~14.8% p.a. vol) — equity-heavy growth allocation built for 10–20+ year horizons.",
   };
 
   const CLASS_COLORS = {
@@ -757,9 +757,9 @@
       });
 
       const profiles = [
-        { key: "conservative", targetVol: 0.035, maxSingle: 0.65 },
-        { key: "balanced", targetVol: 0.085, maxSingle: 0.45 },
-        { key: "aggressive", targetVol: 0.145, maxSingle: 0.65 },
+        { key: "conservative", targetVol: 0.038, maxSingle: 0.50 },
+        { key: "balanced", targetVol: 0.088, maxSingle: 0.45 },
+        { key: "aggressive", targetVol: 0.148, maxSingle: 0.65 },
       ];
 
       profiles.forEach(({ key, targetVol, maxSingle }) => {

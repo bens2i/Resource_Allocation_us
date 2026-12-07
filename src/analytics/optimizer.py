@@ -32,9 +32,9 @@ from src.analytics.risk import (
 PRIVATE_CREDIT_CAP: float = 0.20  # Maximum combined weight for Bank/CD/Private Credit
 
 TARGET_VOL_PROFILES: dict[str, dict[str, float]] = {
-    "conservative": {"min_vol": 0.0, "target_vol": 0.035, "max_single": 0.65},
-    "balanced": {"min_vol": 0.060, "target_vol": 0.085, "max_single": 0.45},
-    "aggressive": {"min_vol": 0.115, "target_vol": 0.145, "max_single": 0.65},
+    "conservative": {"min_vol": 0.025, "target_vol": 0.038, "max_single": 0.50},
+    "balanced": {"min_vol": 0.068, "target_vol": 0.088, "max_single": 0.45},
+    "aggressive": {"min_vol": 0.120, "target_vol": 0.148, "max_single": 0.65},
 }
 
 OPTIMIZATION_CRITERIA_META: dict[str, dict[str, str]] = {
@@ -477,6 +477,9 @@ def _solve_banded_criterion(
     R_mat = real_returns_aligned_sub.to_numpy(dtype=float)
     T_obs = float(R_mat.shape[0])
     rf_arr = rf_real_m.to_numpy(dtype=float)
+    # Require beating at least 0% real (CPI preservation) when after-tax T-Bills have negative real return
+    opt_rf_aa = max(rf_real_aa, 0.0)
+    opt_thr_arr = np.maximum(rf_arr, 0.0)
 
     def _port_vol(w: np.ndarray) -> float:
         return float(np.sqrt(max(w @ reg_cov @ w, 0.0)))
@@ -534,7 +537,7 @@ def _solve_banded_criterion(
 
     def objective_and_grad(w: np.ndarray) -> tuple[float, np.ndarray]:
         ret = float(np.dot(w, mu_ann))
-        exc = ret - rf_real_aa
+        exc = ret - opt_rf_aa
         cov_w = reg_cov @ w
         var = max(float(np.dot(w, cov_w)), 1e-12)
         vol = float(np.sqrt(var))
@@ -546,7 +549,7 @@ def _solve_banded_criterion(
             return val, grad
 
         if criterion == "omega":
-            diff = (R_mat @ w) - rf_arr
+            diff = (R_mat @ w) - opt_thr_arr
             eps = 1e-4
             s = np.sqrt(diff * diff + eps * eps)
             gains = float(np.sum(0.5 * (diff + s)))
@@ -560,12 +563,12 @@ def _solve_banded_criterion(
                 d_omega = (d_gains * losses - gains * d_losses) / (losses * losses)
             else:
                 d_omega = np.zeros(n, dtype=float)
-            val = -(min(raw_omega, 12.0) + 2.5 * exc)
-            grad = -(d_omega + 2.5 * mu_ann)
+            val = -(min(raw_omega, 12.0) + 4.0 * exc)
+            grad = -(d_omega + 4.0 * mu_ann)
             return val, grad
 
         if criterion == "sortino":
-            diff = (R_mat @ w) - rf_arr
+            diff = (R_mat @ w) - opt_thr_arr
             eps = 1e-5
             s = np.sqrt(diff * diff + eps * eps)
             neg = 0.5 * (-diff + s)
