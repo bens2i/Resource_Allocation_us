@@ -1,0 +1,4 @@
+asset_id,name,asset_class,return_type,annual_rate_or_spread,gross_rental_yield,estimated_appreciation,vacancy_and_costs,estimated_volatility,liquidity_days,tax_rate
+RESIDENTIAL_REAL_ESTATE,U.S. Residential Rental Property (Rent + Appreciation),REAL_ESTATE,RENTAL_PROPERTY,0.0,0.06,0.035,0.025,0.08,180,0.15
+HYSA_MMF,High-Yield Savings / Money Market (FDIC Bank),PRIVATE_CREDIT,INDEXED_TBILL,0.95,0.0,0.0,0.0,0.0,1,0.22
+PRIVATE_CREDIT_CD,5-Year Brokered CD / Private Credit (CPI + 3.0%),PRIVATE_CREDIT,INDEXED_CPI,0.03,0.0,0.0,0.0,0.02,90,0.22

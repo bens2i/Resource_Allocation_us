@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Guide — U.S. Capital Allocation, Risk &amp; FIRE</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script data-goatcounter="https://bens2i.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">Educational Guide • Plain English + Quantitative Rigor</div>
+        <h1>Understand Every Metric, Chart &amp; Model in the Dashboard</h1>
+        <p class="subtitle">Accessible explanations for individual investors without sacrificing the mathematical rigor of institutional finance.</p>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn-back-dash">← Back to Dashboard</a>
+      </div>
+    </div>
+    <nav class="subnav">
+      <div class="container subnav-links">
+        <a href="#macro">1. U.S. Macro</a>
+        <a href="#metrics">2. Risk Metrics</a>
+        <a href="#efficiency-ratios">3. Omega, Sharpe &amp; More</a>
+        <a href="#frontier-profiles">4. Frontier &amp; Profiles</a>
+        <a href="#private-credit">5. Private Credit Cap</a>
+        <a href="#rebalancing">6. Tax-Smart Rebalancing</a>
+        <a href="#monte-carlo">7. Monte Carlo</a>
+        <a href="#fire-lifecycle">8. FIRE &amp; Life-Cycle</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content edu-page">
+    <div class="disclaimer-banner" role="note">
+      <strong>⚠️ Important Notice — Strictly Educational Purpose:</strong>
+      All content in this guide and dashboard is provided strictly for educational, informational, and statistical purposes. Nothing here constitutes investment advice, fiduciary financial planning, tax advice, or an offer of securities. Past performance does not guarantee future results.
+    </div>
+
+    <!-- 1. MACRO -->
+    <section id="macro" class="edu-section-block card">
+      <span class="section-tag">Topic 1</span>
+      <h2>U.S. Macroeconomic Backdrop (CPI, Core PCE, Fed Funds, T-Bills &amp; 10Y Treasury)</h2>
+      <p class="edu-lead">Before evaluating any investment return, you need two baselines: how fast dollars are losing purchasing power (inflation) and what the U.S. government pays on risk-free cash (Treasury yields).</p>
+      <div class="edu-dl-grid">
+        <div class="edu-item">
+          <h4>CPI-U (Headline Consumer Price Index — FRED: CPIAUCSL)</h4>
+          <p>Published monthly by the Bureau of Labor Statistics (BLS), CPI-U tracks the average change in everyday prices paid by urban U.S. households (housing, food, energy, healthcare). If an ETF returned 8% while CPI was 3%, you did <strong>not</strong> grow real wealth by 8% — your real gain was ~4.85%.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Core PCE (FRED: PCEPILFE — The Fed's Preferred Gauge)</h4>
+          <p>Personal Consumption Expenditures excluding volatile food and energy. The Federal Reserve targets 2.0% Core PCE over the long run when setting interest rate policy.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Fed Funds Rate (EFFR) &amp; 3-Month T-Bills (DTB3)</h4>
+          <p>The <strong>Effective Federal Funds Rate</strong> is the overnight rate banks charge each other. The <strong>3-Month U.S. Treasury Bill</strong> is the universal sovereign risk-free benchmark used across finance (and our baseline for Omega, Sharpe, Sortino, and Treynor).</p>
+        </div>
+        <div class="edu-item">
+          <h4>10-Year Treasury Yield (DGS10) &amp; 10Y–3M Spread</h4>
+          <p>The 10-Year Treasury anchors U.S. mortgage rates, corporate borrowing, and equity valuations. Comparing the 10-Year yield to 3-Month T-Bills reveals the slope of the yield curve (negative = inverted curve).</p>
+        </div>
+        <div class="edu-item">
+          <h4>Real Risk-Free Rate (Fisher Equation)</h4>
+          <p>The inflation-adjusted yield of risk-free cash. Rather than rough subtraction (T-Bill − CPI), we use the exact Fisher formula: <code>((1 + T-Bill) / (1 + CPI)) − 1</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RISK & RETURN METRICS -->
+    <section id="metrics" class="edu-section-block card">
+      <span class="section-tag">Topic 2</span>
+      <h2>Reading the Risk × Return Scatter Plot &amp; Metrics Table</h2>
+      <p class="edu-lead">In the scatter plot, every bubble represents an asset class or ETF. <strong>Higher up</strong> means higher after-tax real return above CPI; <strong>farther left</strong> means a smoother ride (lower volatility). The investor's sweet spot is the <em>top-left corner</em>.</p>
+
+      <div class="edu-dl-grid">
+        <div class="edu-item">
+          <h4>Nominal vs. After-Tax vs. Real Return</h4>
+          <p><strong>Nominal:</strong> pre-tax total return (including reinvested dividends via <code>Adj Close</code>).<br>
+          <strong>After-Tax (U.S. Taxable Defaults):</strong> applies 15% LTCG/qualified dividend rate to Equity ETFs &amp; Real Estate, 22% federal ordinary marginal rate to Treasuries/REITs/Gold/HYSA/CDs, and 0% federal tax to National Municipal Bonds (<code>MUB</code>).<br>
+          <strong>Real (Fisher):</strong> after-tax return deflated by U.S. CPI-U — the only return that genuinely expands purchasing power.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Annualized Volatility (Vol. p.a.)</h4>
+          <p>Measures how widely monthly returns swing around their average (monthly std × √12). 3-Month T-Bills fluctuate &lt; 1% p.a.; U.S. Large Cap stocks (<code>SPY</code>) average ~15–16% p.a.; Small Caps (<code>IWM</code>) and Nasdaq-100 (<code>QQQ</code>) run ~19–21% p.a.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Downside Deviation</h4>
+          <p>Unlike standard volatility (which penalizes upside surges just like crashes!), downside deviation measures <strong>only bad volatility</strong> — months when the asset underperformed after-tax 3-Month T-Bills.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Max Drawdown (Max DD) &amp; Recovery Time</h4>
+          <p><strong>Max DD:</strong> worst peak-to-trough drop in the selected window (e.g., <code>-50%</code> during 2008 means $100 invested at the peak fell to $50).<br>
+          <strong>Recovery (months):</strong> longest continuous stretch of months spent below a prior all-time high before breaking even.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Monthly VaR 95% &amp; CVaR 95% (Tail Risk)</h4>
+          <p><strong>VaR 95% (Value at Risk):</strong> the 5th-percentile worst month threshold — what a typical bad month looks like.<br>
+          <strong>CVaR 95% (Expected Shortfall):</strong> the average loss during the <em>worst 5% of months</em> (severe crises like 2008, March 2020, or 2022).</p>
+        </div>
+        <div class="edu-item">
+          <h4>Inflation Risk, Liquidity &amp; Composite Risk Score (0–100)</h4>
+          <p><strong>Infl. Risk:</strong> % of months where after-tax return lagged monthly CPI.<br>
+          <strong>Liquidity (days):</strong> estimated days to convert to settled cash (1d T-Bills/HYSA, 2d ETFs, 180d physical rental property).<br>
+          <strong>Risk Score (0–100):</strong> weighted index combining Volatility (40%), Max DD (25%), CVaR 95% (20%), and Illiquidity (15%).</p>
+        </div>
+      </div>
+
+      <div class="edu-callout">
+        <strong>ℹ️ Note on Tax-Advantaged Accounts (401(k), Traditional/Roth IRA, HSA):</strong> The dashboard models a standard U.S. Taxable brokerage account by default to show realistic after-tax drag across asset classes (highlighting why tax-exempt Municipal Bonds like <code>MUB</code> matter in taxable accounts, while REITs and Treasury bonds are often best located inside tax-advantaged IRAs/401(k)s).
+      </div>
+    </section>
+
+    <!-- 3. EFFICIENCY RATIOS -->
+    <section id="efficiency-ratios" class="edu-section-block card">
+      <span class="section-tag">Topic 3 — Quantitative Highlight</span>
+      <h2>Efficiency Ratios: Omega (Ω), Sharpe, Sortino, Treynor &amp; Modigliani (M²)</h2>
+      <p class="edu-lead">High raw return is only half the story — what matters is <strong>how much excess return an asset delivered per unit of risk</strong>. Our primary efficiency metric is the <strong>Omega Ratio</strong>.</p>
+
+      <div class="edu-highlight-box">
+        <h3>⭐ Omega Ratio (Ω) — Why is it our primary benchmark?</h3>
+        <p>
+          Introduced by Con Keating and William Shadwick (2002), the <strong>Omega Ratio</strong> answers an intuitive question:
+          <em>"Adding up every percentage point earned above 3-Month T-Bills and dividing by every percentage point lost below 3-Month T-Bills, what is the ratio of gains to losses?"</em>
+        </p>
+        <p class="formula-line"><strong>Formula:</strong> <code>Ω(L) = Σ max(r_t − L, 0) / Σ max(L − r_t, 0)</code>, using after-tax monthly 3-Month T-Bill return as threshold <code>L</code>.</p>
+        <ul>
+          <li><strong>Key advantage over Sharpe:</strong> Sharpe assumes returns follow a symmetric bell curve (normal distribution) and only looks at mean and variance. <strong>Omega uses 100% of the empirical distribution</strong> — automatically capturing skewness and fat left-tail crashes.</li>
+          <li><strong>How to interpret:</strong> <code>Ω = 1.00</code> means cumulative upside above T-Bills equals cumulative downside below T-Bills. <strong>Higher above 1.00 is better</strong> (e.g., <code>Ω = 1.80</code> means total excess gains were 1.8× total shortfalls).</li>
+        </ul>
+      </div>
+
+      <div class="table-responsive" style="margin-top:16px">
+        <table class="data-table edu-table">
+          <thead>
+            <tr>
+              <th>Ratio</th>
+              <th>What it measures (in plain English)</th>
+              <th>Formula</th>
+              <th>Best Use / Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Omega (Ω)</strong> ⭐</td>
+              <td>Ratio of all probability-weighted gains above T-Bills to all losses below T-Bills.</td>
+              <td><code>Σ max(r−L, 0) / Σ max(L−r, 0)</code></td>
+              <td><strong>Most complete:</strong> captures asymmetry and crisis fat tails with zero normality assumption.</td>
+            </tr>
+            <tr>
+              <td><strong>Sharpe</strong></td>
+              <td>Excess return above T-Bills per unit of total volatility.</td>
+              <td><code>(R_net − Rf_net) / Vol</code></td>
+              <td>Industry standard, but penalizes strong upside rallies and ignores fat tails.</td>
+            </tr>
+            <tr>
+              <td><strong>Sortino</strong></td>
+              <td>Excess return above T-Bills per unit of <em>downside</em> volatility only.</td>
+              <td><code>(R_net − Rf_net) / Downside</code></td>
+              <td>Better than Sharpe for positively skewed growth assets.</td>
+            </tr>
+            <tr>
+              <td><strong>Treynor</strong></td>
+              <td>Excess return above T-Bills per unit of systematic stock market Beta (vs. S&amp;P 500).</td>
+              <td><code>(R_net − Rf_net) / β_SPY</code></td>
+              <td>Ideal for diversified equity portfolios; not meaningful for low-Beta bonds (β ≈ 0).</td>
+            </tr>
+            <tr>
+              <td><strong>Modigliani (M²)</strong></td>
+              <td>What annualized return (%) the asset would have achieved if scaled to match S&amp;P 500 volatility.</td>
+              <td><code>Rf_net + Sharpe × Vol_SPY</code></td>
+              <td>Highly intuitive because it is expressed directly in <strong>% per year</strong> comparable to the S&amp;P 500.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. FRONTIER & PROFILES -->
+    <section id="frontier-profiles" class="edu-section-block card">
+      <span class="section-tag">Topic 4</span>
+      <h2>Efficient Frontier, Volatility-Target Profiles, PCR/MCR &amp; Correlation</h2>
+      <div class="edu-dl-grid">
+        <div class="edu-item">
+          <h4>Adaptive Efficient Frontier (by Criterion)</h4>
+          <p>Because each ratio defines risk differently, our Efficient Frontier automatically adapts its X-axis: <strong>Omega (Ω)</strong> plots <em>Mean Shortfall Below T-Bills (LPM₁)</em>; <strong>Sharpe &amp; M²</strong> plot <em>Annualized Volatility</em> (Markowitz); <strong>Sortino</strong> plots <em>Downside Deviation</em>; and <strong>Treynor</strong> plots <em>Beta vs. S&amp;P 500</em>.</p>
+        </div>
+        <div class="edu-item">
+          <h4>3 Volatility-Target Portfolio Profiles</h4>
+          <p><strong>Conservative (Target Vol 3.5% p.a.):</strong> capital preservation anchored in U.S. Treasuries, TIPS, and tax-free Munis.<br>
+          <strong>Balanced (Target Vol 8.5% p.a.):</strong> classic growth-and-defense blend combining U.S./Int'l equities, gold/real assets, and Treasuries.<br>
+          <strong>Aggressive (Target Vol 14.5% p.a.):</strong> long-term real compounding for 10–20+ year horizons, accepting deeper temporary drawdowns.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Why Broad Index ETFs Instead of Single Stocks?</h4>
+          <p>Broad ETFs (<code>SPY</code>, <code>QQQ</code>, <code>IWM</code>, <code>EFA</code>, <code>VNQ</code>, <code>TIP</code>, <code>GLD</code>) eliminate single-company bankruptcy risk, keep expense ratios near zero, and prevent <em>hindsight bias</em> (cherry-picking past stock winners).</p>
+        </div>
+        <div class="edu-item">
+          <h4>Risk Contribution (PCR &amp; MCR)</h4>
+          <p>A volatile equity ETF can represent 30% of your dollars yet drive 65% of total portfolio swings (<strong>PCR</strong>). <strong>MCR</strong> measures how much total portfolio volatility rises per incremental dollar added to that asset.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Correlation Matrix (−1 to +1)</h4>
+          <p><strong>+1.00 (red):</strong> assets move in lockstep (limited diversification).<br>
+          <strong>0.00 (white):</strong> independent movements.<br>
+          <strong>Negative (blue):</strong> true crash hedge — tends to hold steady or rally when stocks fall (e.g., long-duration Treasuries or Gold in certain regimes).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRIVATE CREDIT CAP -->
+    <section id="private-credit" class="edu-section-block card">
+      <span class="section-tag">Topic 5</span>
+      <h2>Why We Cap Private Credit &amp; Bank CDs at 20% (Avoiding Volatility Laundering)</h2>
+      <p class="edu-lead">Run an unconstrained mean-variance optimizer on market ETFs alongside smoothed private credit or brokered CDs, and the math often tries to dump 70%+ into illiquid private credit. Why is that dangerous in real life?</p>
+      <div class="edu-dl-grid">
+        <div class="edu-item">
+          <h4>1. "Volatility Laundering" (Smoothed Pricing)</h4>
+          <p>Bank CDs, private credit funds, and non-traded debt aren't marked-to-market every second like Treasury ETFs (<code>IEF</code>, <code>TLT</code>) or stocks (<code>SPY</code>). Their smooth statements create the <strong>illusion</strong> of low risk, hiding true credit and duration risk until a liquidity freeze hits.</p>
+        </div>
+        <div class="edu-item">
+          <h4>2. FDIC Limits, Credit Risk &amp; Lockups</h4>
+          <p>FDIC deposit insurance is capped at $250,000 per depositor, per insured bank, per ownership category. Private credit and brokered CDs carry issuer default risk, early withdrawal penalties, or secondary-market haircuts during stress.</p>
+        </div>
+        <div class="edu-item">
+          <h4>3. Reinvestment Risk &amp; Long-Term Compounding</h4>
+          <p>High cash/CD rates can drop rapidly when the Federal Reserve cuts rates. Over 20-year horizons, over-allocating to non-sovereign credit sacrifices long-term real compounding from productive businesses and inflation hedges.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REBALANCING -->
+    <section id="rebalancing" class="edu-section-block card">
+      <span class="section-tag">Topic 6</span>
+      <h2>Tax-Efficient Rebalancing, Asset Location &amp; Rate Cycles</h2>
+      <div class="edu-dl-grid">
+        <div class="edu-item">
+          <h4>1. Strategic Allocation vs. Market Timing</h4>
+          <p>When 3-Month T-Bills yield 4–5%, sitting in cash feels safe — yet waiting for the Fed to cut rates before moving into stocks or longer bonds typically fails because markets price in rate cuts <em>months before</em> FOMC announcements. Anchor to a durable <strong>Strategic Allocation</strong> and limit tactical tilts to ±5%.</p>
+        </div>
+        <div class="edu-item">
+          <h4>2. Discipline Through Rebalancing</h4>
+          <p>Left untouched, a multi-year equity bull market turns a 60/40 portfolio into 80/20 right before a downturn. Rebalancing systematically forces you to <strong>trim stretched winners</strong> and <strong>add to lagging assets</strong>.</p>
+        </div>
+        <div class="edu-item">
+          <h4>3. Minimizing Capital Gains Taxes</h4>
+          <p>During accumulation, direct <strong>new monthly 401(k)/brokerage contributions</strong> and dividends into underweight buckets — rebalancing with <strong>zero realized capital gains</strong>. For larger portfolios, do heavy rebalancing inside tax-advantaged accounts (IRA / 401(k)) or use tolerance bands (±5%).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MONTE CARLO -->
+    <section id="monte-carlo" class="edu-section-block card">
+      <span class="section-tag">Topic 7</span>
+      <h2>Monte Carlo Simulation &amp; Short-Term Loss Risk</h2>
+      <p class="edu-lead">Instead of projecting an unrealistic straight line of average returns, we simulate <strong>2,000 correlated future paths</strong> over 20 years respecting historical asset volatilities and cross-asset correlations (Cholesky decomposition), all expressed in constant today's dollars.</p>
+      <div class="edu-dl-grid">
+        <div class="edu-item">
+          <h4>Understanding Percentiles (P10, P25, P50, P75, P90)</h4>
+          <p><strong>Median (P50):</strong> middle outcome (half of simulated futures end higher, half lower).<br>
+          <strong>P10 (Stress / Pessimistic):</strong> only 10% of the 2,000 scenarios finished worse than this path.<br>
+          <strong>P90 (Optimistic):</strong> only 10% of scenarios finished higher.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Probability of Negative Real Return by Year</h4>
+          <p>Highlights a foundational truth of investing: Aggressive equity portfolios carry a meaningful chance of trailing inflation over 1–3 years, but that loss probability drops sharply as your horizon stretches toward 10–20 years.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FIRE & LIFE-CYCLE -->
+    <section id="fire-lifecycle" class="edu-section-block card">
+      <span class="section-tag">Topic 8</span>
+      <h2>FIRE Simulator &amp; Empirical Life-Cycle Spending Curve</h2>
+      <div class="edu-dl-grid">
+        <div class="edu-item">
+          <h4>Ruin Risk &amp; Safe Withdrawal Rate (SWR)</h4>
+          <p><strong>Ruin Risk:</strong> % of Monte Carlo retirement paths where net worth hits $0 before your target life expectancy (prudent target: ≤ 5%).<br>
+          <strong>SWR:</strong> maximum initial annual withdrawal % at FIRE entry that keeps ruin risk ≤ 5% across your chosen spending curve.</p>
+        </div>
+        <div class="edu-item">
+          <h4>Perpetual Income vs. Planned Principal Drawdown</h4>
+          <p><strong>Perpetual Income:</strong> spends only expected real return while preserving 100% of real principal (legacy-focused).<br>
+          <strong>Principal Drawdown:</strong> unlocks higher monthly income by gradually amortizing principal down to your target life expectancy.</p>
+        </div>
+      </div>
+
+      <div class="rules-strip" style="margin-top:14px">
+        <div class="rule-box">
+          <h4>Life-Cycle Stage Multipliers</h4>
+          <ul>
+            <li><strong>&lt; 35 yrs (Building / Early Career):</strong> 0.75× base spending</li>
+            <li><strong>35–54 yrs (Peak Earning &amp; Family):</strong> 1.00× (peak household)</li>
+            <li><strong>55–69 yrs (Active Retirement / Go-Go):</strong> 0.80×</li>
+            <li><strong>70–79 yrs (Relaxed Retirement / Slow-Go):</strong> 0.70×</li>
+            <li><strong>≥ 80 yrs (Longevity &amp; Healthcare / No-Go):</strong> 0.85×</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>Children Add-On &amp; Empty Nest Trigger</h4>
+          <ul>
+            <li><strong>0 children:</strong> +0%</li>
+            <li><strong>1 child (youngest &lt; 23 yrs):</strong> +25%</li>
+            <li><strong>2 children (youngest &lt; 23 yrs):</strong> +45%</li>
+            <li><strong>3+ children (youngest &lt; 23 yrs):</strong> +60%</li>
+            <li><strong>Youngest ≥ 23 yrs (College Grad / Independence):</strong> resets to +0% automatically</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:18px 0 10px;font-size:1rem">Empirical Research Behind the Spending Curve</h3>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h4>Franco Modigliani (Nobel Laureate)</h4>
+          <div class="edu-work">The Life-Cycle Hypothesis of Saving</div>
+          <p>Households smooth consumption over their lifetimes, accumulating capital during working years and decumulating purposefully during retirement.</p>
+        </div>
+        <div class="edu-card">
+          <h4>Gourinchas &amp; Parker (2002)</h4>
+          <div class="edu-work">Consumption over the Life Cycle (Econometrica)</div>
+          <p>Documents the classic "hump-shaped" U.S. consumption trajectory peaking around ages 40–50 due to family formation and child-rearing costs.</p>
+        </div>
+        <div class="edu-card">
+          <h4>David Blanchett (Morningstar, 2014)</h4>
+          <div class="edu-work">The Retirement Spending Smile</div>
+          <p>Shows that real retiree spending typically declines through early and mid-retirement (Go-Go to Slow-Go) before rising modestly past age 80 due to healthcare.</p>
+        </div>
+        <div class="edu-card">
+          <h4>U.S. Bureau of Labor Statistics (BLS)</h4>
+          <div class="edu-work">Consumer Expenditure Survey (CES)</div>
+          <p>U.S. household survey confirming peak spending in ages 45–54 (housing, education, dependents), lower outlays at 65–74, and higher healthcare share at 75+.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Educational Guide • Public U.S. Capital Allocation, Risk &amp; FIRE Dashboard.</span>
+      <a href="index.html" style="color:var(--primary);font-weight:700;text-decoration:none">← Back to Dashboard</a>
+    </div>
+  </footer>
+</body>
+</html>

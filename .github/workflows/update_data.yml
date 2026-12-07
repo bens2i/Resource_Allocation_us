@@ -1,0 +1,68 @@
+name: Update U.S. Market Data & Deploy Dashboard
+
+on:
+  schedule:
+    # Runs Monday through Friday at 21:30 UTC (after NYSE/NASDAQ close)
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run data collection, risk analytics, optimization & export pipeline
+        run: python src/main.py
+
+      - name: Run pytest validation suite
+        run: pytest -q
+
+      - name: Commit updated market data (docs/data.json, metrics_summary.csv, cache)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json docs/data.js output/metrics_summary.csv data/cache/
+          if git diff --staged --quiet; then
+            echo "No market data updates detected."
+          else
+            git commit -m "chore(data): automated U.S. market data update ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
+
+      - name: Upload GitHub Pages artifact (docs/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy-pages:
+    needs: update-data
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

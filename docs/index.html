@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.S. Capital Allocation, Risk &amp; Life-Cycle FIRE Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script data-goatcounter="https://bens2i.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <h1>U.S. Capital Allocation, Risk &amp; Life-Cycle FIRE</h1>
+        <p class="subtitle" id="meta-subtitle">Loading up to 20 years of U.S. macroeconomic &amp; ETF data...</p>
+      </div>
+      <div class="header-controls">
+        <div class="regime-switch-wrap">
+          <span class="control-label">Portfolio Regime</span>
+          <div class="segmented-control" role="group" aria-label="Portfolio Regime Selector">
+            <button type="button" class="seg-btn active" data-regime="with_real_estate">With Real Estate</button>
+            <button type="button" class="seg-btn" data-regime="without_real_estate">Without Real Estate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="subnav" role="tablist" aria-label="Dashboard Tabs">
+      <div class="container subnav-links">
+        <button type="button" class="tab-nav-btn active" role="tab" aria-selected="true" data-tab="tab-1">1. Overview &amp; Assets</button>
+        <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" data-tab="tab-2">2. Optimal Allocation</button>
+        <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" data-tab="tab-3">3. Build Your Portfolio</button>
+        <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" data-tab="tab-4">4. Monte Carlo</button>
+        <button type="button" class="tab-nav-btn" role="tab" aria-selected="false" data-tab="tab-5">5. FIRE Simulator</button>
+        <a href="educational.html" class="nav-edu-pill">📚 Educational Guide</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <div class="disclaimer-banner" role="note">
+      <strong>⚠️ Educational Disclaimer:</strong>
+      This dashboard is strictly for <strong>educational and statistical purposes</strong> — it does not constitute investment advice, financial planning, tax advice, or an offer to buy or sell securities. Past performance does not guarantee future results.
+      <a href="educational.html" class="inline-edu-link">Educational Guide →</a>
+    </div>
+    <div id="load-error" class="alert-error hidden"></div>
+
+    <!-- TAB 1: MACRO OVERVIEW & ASSETS -->
+    <section id="tab-1" class="tab-panel active" role="tabpanel">
+      <div class="hero-about-card">
+        <div class="hero-about-main">
+          <h2>Smarter investing starts by viewing risk, real return, and time horizon together.</h2>
+          <p>
+            This open-source dashboard translates institutional quantitative allocation tools into plain English, helping U.S. investors move beyond chasing "last year's winner" toward a disciplined framework of <strong>risk × after-tax real return above CPI inflation</strong>.
+          </p>
+          <p>
+            Powered by up to <strong>20 years of public U.S. data</strong> (Federal Reserve FRED &amp; broad index ETFs), you can compare core asset classes, explore efficient portfolios optimized across five efficiency ratios (highlighting the <strong>Omega Ratio</strong>), build and stress-test your own portfolio — with or without physical rental real estate — run 2,000 correlated <strong>Monte Carlo</strong> paths, and model <strong>Financial Independence (FIRE)</strong> using an empirical U.S. life-cycle spending curve.
+          </p>
+        </div>
+        <div class="hero-pillars">
+          <div class="hero-pillar">
+            <strong>📊 Risk × After-Tax Real Return</strong>
+            <span>Compare 20 years of history net of U.S. taxable rates (15% LTCG / 22% ordinary / 0% munis) and CPI inflation.</span>
+          </div>
+          <div class="hero-pillar">
+            <strong>⚖️ Efficient Frontiers &amp; Monte Carlo</strong>
+            <span>Explore 5 optimization criteria, build your own allocation, and inspect 2,000 Cholesky scenarios.</span>
+          </div>
+          <div class="hero-pillar">
+            <strong>🏖️ Life-Cycle FIRE Simulator</strong>
+            <span>Simulate retirement drawdown, ruin risk, SWR, and child/empty-nest spending 100% locally in your browser.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>U.S. Macroeconomic Snapshot &amp; Asset Risk × Return</h2>
+        </div>
+        <div class="header-actions-inline">
+          <a href="educational.html#macro" class="edu-link-pill">📖 Understand Macro &amp; Metrics →</a>
+          <span class="regime-badge" data-regime-badge>Regime: With Real Estate</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid kpi-grid-6" id="macro-cards"></div>
+
+      <div class="toolbar-card window-toolbar">
+        <div class="window-slider-group">
+          <div class="window-slider-head">
+            <label class="control-label" for="months-slider">
+              Historical Analysis Window (Scatter Plot &amp; Comparison Table)
+            </label>
+            <span class="window-pill" id="months-window-label">240 months (20 years)</span>
+          </div>
+          <input type="range" id="months-slider" class="range-slider" min="12" max="240" step="1" value="240" />
+          <div class="range-marks">
+            <span>12m (1y)</span>
+            <span>60m (5y)</span>
+            <span>120m (10y)</span>
+            <span>180m (15y)</span>
+            <span>240m (20y / Max)</span>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <span class="control-label">Window Presets</span>
+          <div class="mini-tabs" id="months-presets">
+            <button type="button" class="mini-tab" data-months="12">12m</button>
+            <button type="button" class="mini-tab" data-months="36">36m</button>
+            <button type="button" class="mini-tab" data-months="60">60m</button>
+            <button type="button" class="mini-tab" data-months="120">120m (10y)</button>
+            <button type="button" class="mini-tab" data-months="180">180m</button>
+            <button type="button" class="mini-tab active" data-months="240">240m (20y)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 id="scatter-title">Scatter Plot: Risk (Annualized Volatility) × After-Tax Real Return — Full History (20 years)</h3>
+            <p class="card-desc" id="scatter-subtitle">Returns net of U.S. federal tax assumptions and deflated by U.S. CPI-U (Fisher Equation).</p>
+          </div>
+          <a href="educational.html#metrics" class="edu-link-sm">📖 How to read?</a>
+        </div>
+        <div id="chart-scatter" class="chart-box chart-md"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 id="table-title">Asset Risk, Return &amp; Efficiency Comparison — Last 240 months (20 years)</h3>
+            <p class="card-desc">Click any column header to sort. Highlight on <strong>Omega Ratio (Ω)</strong>, alongside Sharpe, Sortino, Treynor (vs. S&amp;P 500), and Modigliani (M²).</p>
+          </div>
+          <div class="header-actions-inline">
+            <a href="educational.html#efficiency-ratios" class="edu-link-sm">📖 Omega, Sharpe, Sortino, Treynor &amp; M²</a>
+            <a href="educational.html#metrics" class="edu-link-sm">📖 Column Glossary</a>
+          </div>
+        </div>
+        <div class="table-search-bar">
+          <div class="search-input-wrap">
+            <input
+              type="search"
+              id="asset-search-input"
+              class="input-field"
+              placeholder="🔍 Search asset, ticker, or class (e.g., SPY, QQQ, TIP, TLT, MUB, VNQ, GLD, Real Estate)..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="mini-tabs" id="asset-scope-tabs">
+            <button type="button" class="mini-tab active" data-scope="ALL">All</button>
+            <button type="button" class="mini-tab" data-scope="BONDS_CASH">Treasuries / Munis / Cash</button>
+            <button type="button" class="mini-tab" data-scope="EQUITIES">Equity ETFs</button>
+            <button type="button" class="mini-tab" data-scope="REAL_ASSETS">REITs / Gold / Real Estate</button>
+          </div>
+          <span class="search-status" id="asset-search-status"></span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="assets-table">
+            <thead>
+              <tr>
+                <th data-sort="name" title="Asset name and ticker symbol">Asset</th>
+                <th data-sort="asset_class" title="Asset class category">Class</th>
+                <th data-sort="months_history" class="num" title="Months of history in selected window">Months</th>
+                <th data-sort="nominal_return_aa" class="num" title="Pre-tax annualized total return (CAGR)">Nom. Ret.</th>
+                <th data-sort="net_return_aa" class="num" title="After-tax annualized return (15% LTCG / 22% Ord. / 0% Muni)">After-Tax</th>
+                <th data-sort="real_return_aa" class="num" title="After-tax return above U.S. CPI (Fisher)">Real Ret.</th>
+                <th data-sort="volatility_aa" class="num" title="Annualized volatility (std × √12)">Vol. p.a.</th>
+                <th data-sort="max_drawdown" class="num" title="Worst peak-to-trough decline">Max DD</th>
+                <th data-sort="recovery_months" class="num" title="Longest consecutive months underwater">Recov.(m)</th>
+                <th data-sort="var_95_monthly" class="num" title="Monthly 95% Value at Risk (5th percentile)">VaR 95%</th>
+                <th data-sort="cvar_95_monthly" class="num" title="Monthly 95% CVaR / Expected Shortfall">CVaR 95%</th>
+                <th data-sort="inflation_risk_pct" class="num" title="% of months lagging monthly CPI">Infl. Risk</th>
+                <th data-sort="omega_ratio" class="num th-omega" title="Omega Ratio (Ω) vs. after-tax 3M T-Bills — captures full distribution (higher > 1 is better)">Omega (Ω) ⭐</th>
+                <th data-sort="sharpe_ratio" class="num" title="Sharpe Ratio vs. after-tax 3M T-Bills">Sharpe</th>
+                <th data-sort="sortino_ratio" class="num" title="Sortino Ratio (downside deviation vs. T-Bills)">Sortino</th>
+                <th data-sort="treynor_ratio" class="num" title="Treynor Ratio (excess return / Beta vs. S&amp;P 500)">Treynor</th>
+                <th data-sort="modigliani_m2" class="num" title="Modigliani M²: annualized return scaled to S&amp;P 500 volatility">Modigliani M²</th>
+                <th data-sort="liquidity_days" class="num" title="Estimated settlement/liquidation days">Liq.(d)</th>
+                <th data-sort="risk_score_0_100" class="num" title="Composite risk score (0 to 100)">Risk Score</th>
+              </tr>
+            </thead>
+            <tbody id="assets-tbody"></tbody>
+          </table>
+        </div>
+        <p class="compact-footnote" id="tax-method-note">
+          * U.S. Taxable defaults applied: <strong>15%</strong> federal LTCG/Qualified Dividends (Equity ETFs &amp; Residential Real Estate), <strong>22%</strong> federal marginal ordinary rate (Treasuries, REITs, Gold, HYSA/CDs), and <strong>0%</strong> federal tax (National Muni Bonds — MUB).
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: OPTIMAL PORTFOLIO ALLOCATION -->
+    <section id="tab-2" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Optimal Portfolio Allocation &amp; Efficient Frontier</h2>
+        </div>
+        <div class="header-actions-inline">
+          <a href="educational.html#frontier-profiles" class="edu-link-pill">📖 Frontier &amp; Profiles →</a>
+          <a href="educational.html#private-credit" class="edu-link-pill">📖 20% Private Credit Cap →</a>
+          <a href="educational.html#rebalancing" class="edu-link-pill">📖 Tax-Smart Rebalancing →</a>
+          <span class="regime-badge" data-regime-badge>Regime: With Real Estate</span>
+        </div>
+      </div>
+
+      <div class="card index-selector-card">
+        <div class="index-selector-top">
+          <div>
+            <span class="control-label">Mathematical Optimization Criterion &amp; Efficient Frontier</span>
+            <div class="mini-tabs index-tabs" id="opt-index-tabs">
+              <button type="button" class="mini-tab active" data-opt-index="omega">⭐ Omega (Ω)</button>
+              <button type="button" class="mini-tab" data-opt-index="sharpe">Sharpe</button>
+              <button type="button" class="mini-tab" data-opt-index="sortino">Sortino</button>
+              <button type="button" class="mini-tab" data-opt-index="treynor">Treynor</button>
+              <button type="button" class="mini-tab" data-opt-index="modigliani">Modigliani (M²)</button>
+            </div>
+          </div>
+          <a href="educational.html#efficiency-ratios" class="edu-link-sm">📖 Compare all 5 ratios →</a>
+        </div>
+        <div class="index-when-box" id="opt-index-when">
+          Loading selected criterion guide...
+        </div>
+      </div>
+
+      <!-- Interactive Real Estate Assumptions Panel (visible in With Real Estate regime) -->
+      <div class="card real-estate-editor-card" id="re-editor-card">
+        <div class="card-header">
+          <div>
+            <h3>🏠 Customize Your Rental Property Assumptions (Live Client-Side Recalc)</h3>
+            <p class="card-desc">Adjust rental yield, appreciation, expenses, tax rate, and volatility in your browser to instantly recalculate Tab 1, optimal portfolios, and the Efficient Frontier.</p>
+          </div>
+          <button type="button" class="btn-outline" id="btn-reset-re">Reset Defaults</button>
+        </div>
+        <div class="re-inputs-grid">
+          <div class="form-group">
+            <label for="re-yield">Gross Rental Yield (% p.a.)</label>
+            <input type="number" id="re-yield" class="input-field" value="6.0" min="0" max="25" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="re-appreciation">Annual Appreciation (% p.a.)</label>
+            <input type="number" id="re-appreciation" class="input-field" value="3.5" min="-10" max="25" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="re-vacancy">Vacancy, Tax &amp; Maint. (% p.a.)</label>
+            <input type="number" id="re-vacancy" class="input-field" value="2.5" min="0" max="15" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label for="re-tax">Effective Tax Rate (%)</label>
+            <input type="number" id="re-tax" class="input-field" value="15.0" min="0" max="37" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="re-vol">Estimated Volatility (% p.a.)</label>
+            <input type="number" id="re-vol" class="input-field" value="8.0" min="1" max="30" step="0.5" />
+          </div>
+        </div>
+        <div class="re-live-summary" id="re-live-summary"></div>
+      </div>
+
+      <div class="portfolio-cards-grid" id="portfolio-summary-cards"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 id="recipe-title">Practical Implementation — Balanced</h3>
+            <p class="card-desc">Exact ETF/asset weights, USD dollar breakdown, and percentage risk contribution. <a href="educational.html#rebalancing" class="inline-edu-link">How to rebalance tax-efficiently →</a></p>
+          </div>
+          <div class="recipe-controls">
+            <div class="mini-tabs" id="area2-portfolio-tabs">
+              <button type="button" class="mini-tab" data-port="conservative">Conservative</button>
+              <button type="button" class="mini-tab active" data-port="balanced">Balanced</button>
+              <button type="button" class="mini-tab" data-port="aggressive">Aggressive</button>
+            </div>
+            <div class="inline-input-wrap">
+              <label for="recipe-amount">Amount ($):</label>
+              <input type="number" id="recipe-amount" class="input-field input-xs" value="100000" min="1000" step="10000" />
+            </div>
+          </div>
+        </div>
+        <div id="re-weight-note" class="compact-alert hidden"></div>
+        <div class="table-responsive">
+          <table class="data-table" id="recipe-table">
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Class</th>
+                <th>Portfolio Role</th>
+                <th class="num">Weight (%)</th>
+                <th class="num" id="recipe-usd-col">Amount (for $100,000)</th>
+                <th class="num" title="Percentage Contribution to total portfolio Risk">Risk Contrib. (PCR)</th>
+                <th class="num" title="Full-history after-tax real return">Real Ret. (Hist.)</th>
+              </tr>
+            </thead>
+            <tbody id="recipe-tbody"></tbody>
+          </table>
+        </div>
+        <p class="compact-footnote" id="unconstrained-short-note"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 id="frontier-chart-title">Efficient Frontier — Omega Ratio (Ω)</h3>
+              <p class="card-desc" id="frontier-chart-desc">Horizontal axis adapts automatically to the natural risk metric of the selected criterion.</p>
+            </div>
+            <a href="educational.html#frontier-profiles" class="edu-link-sm">📖 Learn more</a>
+          </div>
+          <div id="chart-frontier" class="chart-box chart-md"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 id="weights-chart-title">Capital Weights × Risk Contribution (PCR / MCR)</h3>
+              <p class="card-desc">Allocated capital weight (blue) vs. share of total portfolio risk generated by each asset (amber).</p>
+            </div>
+            <a href="educational.html#frontier-profiles" class="edu-link-sm">📖 What is PCR?</a>
+          </div>
+          <div id="chart-weights" class="chart-box chart-md"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Historical Correlation Matrix (Real Monthly Returns — up to 20 years)</h3>
+            <p class="card-desc">Low or negative correlations (blue) deliver stronger diversification during market drawdowns.</p>
+          </div>
+          <a href="educational.html#frontier-profiles" class="edu-link-sm">📖 How to read?</a>
+        </div>
+        <div class="table-responsive">
+          <div id="chart-corr" class="chart-box chart-lg chart-corr-scroll"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BUILD YOUR OWN PORTFOLIO -->
+    <section id="tab-3" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>🛠️ Build Your Own Portfolio &amp; Benchmark vs. Optimal</h2>
+        </div>
+        <div class="header-actions-inline">
+          <a href="educational.html#efficiency-ratios" class="edu-link-pill">📖 Understand Ratios →</a>
+          <span class="regime-badge" data-regime-badge>Regime: With Real Estate</span>
+        </div>
+      </div>
+
+      <div class="card index-selector-card">
+        <div class="index-selector-top">
+          <div>
+            <span class="control-label">Benchmark Criterion &amp; Efficient Frontier</span>
+            <div class="mini-tabs index-tabs" id="opt-index-tabs-tab3">
+              <button type="button" class="mini-tab active" data-opt-index="omega">⭐ Omega (Ω)</button>
+              <button type="button" class="mini-tab" data-opt-index="sharpe">Sharpe</button>
+              <button type="button" class="mini-tab" data-opt-index="sortino">Sortino</button>
+              <button type="button" class="mini-tab" data-opt-index="treynor">Treynor</button>
+              <button type="button" class="mini-tab" data-opt-index="modigliani">Modigliani (M²)</button>
+            </div>
+          </div>
+          <div class="builder-actions">
+            <button type="button" class="btn-outline" data-copy-port="conservative">Copy Conservative</button>
+            <button type="button" class="btn-outline" data-copy-port="balanced">Copy Balanced</button>
+            <button type="button" class="btn-outline" data-copy-port="aggressive">Copy Aggressive</button>
+            <button type="button" class="btn-primary-sm" id="btn-normalize-custom">Normalize to 100%</button>
+            <button type="button" class="btn-outline" id="btn-zero-custom">Zero All</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="builder-sum-bar">
+          <span id="custom-sum-badge" class="sum-badge sum-ok">Total weight: 100.0%</span>
+          <span class="builder-hint" id="custom-frontier-hint"></span>
+        </div>
+        <div class="builder-grid" id="custom-builder-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Side-by-Side Comparison: Your Portfolio × Suggested Allocations</h3>
+            <p class="card-desc">Compare your custom mix against Conservative, Balanced, and Aggressive — and simulate it directly in Tab 5 (FIRE Simulator).</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="custom-compare-table">
+            <thead>
+              <tr>
+                <th>Portfolio</th>
+                <th class="num">Real Ret. p.a.</th>
+                <th class="num">Vol. p.a.</th>
+                <th class="num th-omega">Omega (Ω) ⭐</th>
+                <th class="num">Sharpe</th>
+                <th class="num">Sortino</th>
+                <th class="num">Treynor</th>
+                <th class="num">Modigliani M²</th>
+                <th class="num">Max DD</th>
+              </tr>
+            </thead>
+            <tbody id="custom-compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 id="frontier-tab3-title">Your Portfolio Position on the Efficient Frontier — Omega Ratio (Ω)</h3>
+            <p class="card-desc">The purple diamond (◆) plots your custom portfolio directly against the efficient frontier of the selected criterion.</p>
+          </div>
+        </div>
+        <div id="chart-frontier-custom" class="chart-box chart-md"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MONTE CARLO & SHORT-TERM RISK -->
+    <section id="tab-4" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Future Projection (Monte Carlo) &amp; Short-Term Loss Risk</h2>
+        </div>
+        <div class="header-actions-inline">
+          <a href="educational.html#monte-carlo" class="edu-link-pill">📖 Understand Monte Carlo →</a>
+          <span class="regime-badge" data-regime-badge>Regime: With Real Estate</span>
+        </div>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="toolbar-group">
+          <span class="control-label">Projected Portfolio</span>
+          <div class="mini-tabs" id="area3-portfolio-tabs">
+            <button type="button" class="mini-tab" data-port="conservative">Conservative</button>
+            <button type="button" class="mini-tab active" data-port="balanced">Balanced</button>
+            <button type="button" class="mini-tab" data-port="aggressive">Aggressive</button>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <label class="control-label" for="mc-initial-capital">Starting Capital (Today's Real USD $)</label>
+          <input type="number" id="mc-initial-capital" class="input-field input-sm" value="100000" min="1000" step="10000" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Monte Carlo Wealth Cone (Real USD — P10 to P90)</h3>
+              <p class="card-desc">2,000 correlated future paths (Cholesky decomposition) in constant inflation-adjusted purchasing power.</p>
+            </div>
+            <a href="educational.html#monte-carlo" class="edu-link-sm">📖 Percentiles</a>
+          </div>
+          <div id="chart-mc-cone" class="chart-box chart-md"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Probability of Negative Real Return by Year</h3>
+              <p class="card-desc">Chance of finishing each horizon below starting purchasing power (short-term volatility vs. long-term compounding).</p>
+            </div>
+            <a href="educational.html#monte-carlo" class="edu-link-sm">📖 Learn more</a>
+          </div>
+          <div id="chart-mc-neg" class="chart-box chart-md"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Real Wealth Convergence Table by Time Horizon</h3>
+            <p class="card-desc">Probability of real loss and projected wealth percentiles across horizons.</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="mc-prob-table">
+            <thead>
+              <tr>
+                <th>Horizon</th>
+                <th class="num">Loss Prob. (Conservative)</th>
+                <th class="num">Loss Prob. (Balanced)</th>
+                <th class="num">Loss Prob. (Aggressive)</th>
+                <th class="num">Real Median (Selected)</th>
+                <th class="num">P10 Real (Pessimistic)</th>
+                <th class="num">P90 Real (Optimistic)</th>
+              </tr>
+            </thead>
+            <tbody id="mc-prob-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FIRE SIMULATOR & LIFE-CYCLE SPENDING -->
+    <section id="tab-5" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>FIRE Simulator &amp; Life-Cycle Spending Curve</h2>
+        </div>
+        <div class="header-actions-inline">
+          <a href="educational.html#fire-lifecycle" class="edu-link-pill">📖 Understand FIRE, SWR &amp; Life-Cycle →</a>
+          <span class="regime-badge" data-regime-badge>Regime: With Real Estate</span>
+        </div>
+      </div>
+
+      <div class="fire-layout">
+        <aside class="card fire-controls-card">
+          <h3>Personal Parameters</h3>
+          <p class="card-desc">100% client-side calculation in your browser — your personal inputs never leave your device.</p>
+
+          <div class="form-group">
+            <label for="fire-portfolio">Base Portfolio Allocation</label>
+            <select id="fire-portfolio" class="input-field">
+              <option value="conservative">Conservative (Target Vol 3.5% p.a.)</option>
+              <option value="balanced" selected>Balanced (Target Vol 8.5% p.a.)</option>
+              <option value="aggressive">Aggressive (Target Vol 14.5% p.a.)</option>
+              <option value="custom">★ My Custom Portfolio (Tab 3)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <span class="control-label">Retirement Spending Regime</span>
+            <div class="segmented-control segmented-full" id="fire-regime-toggle">
+              <button type="button" class="seg-btn active" data-fire-regime="lifecycle">Life-Cycle Curve</button>
+              <button type="button" class="seg-btn" data-fire-regime="fixed">Fixed Spending</button>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="fire-current-age">Current Age</label>
+              <input type="number" id="fire-current-age" class="input-field" value="35" min="18" max="85" />
+            </div>
+            <div class="form-group">
+              <label for="fire-target-age">Target FIRE Age</label>
+              <input type="number" id="fire-target-age" class="input-field" value="55" min="20" max="90" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="fire-life-exp">Life Expectancy</label>
+              <input type="number" id="fire-life-exp" class="input-field" value="95" min="65" max="110" />
+            </div>
+            <div class="form-group">
+              <label for="fire-contribution">Monthly Savings to FIRE ($)</label>
+              <input type="number" id="fire-contribution" class="input-field" value="2500" min="0" step="250" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fire-net-worth">Starting Investable Net Worth ($)</label>
+            <input type="number" id="fire-net-worth" class="input-field" value="500000" min="0" step="25000" />
+          </div>
+
+          <div class="form-group">
+            <label for="fire-base-spend">Current Base Monthly Spending ($)</label>
+            <input type="number" id="fire-base-spend" class="input-field" value="6000" min="500" step="250" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="fire-num-children">Number of Children</label>
+              <select id="fire-num-children" class="input-field">
+                <option value="0">0 children</option>
+                <option value="1" selected>1 child (+25%)</option>
+                <option value="2">2 children (+45%)</option>
+                <option value="3">3+ children (+60%)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fire-youngest-age">Youngest Child Age</label>
+              <input type="number" id="fire-youngest-age" class="input-field" value="5" min="0" max="35" />
+            </div>
+          </div>
+
+          <div class="info-note" id="fire-empty-nest-note"></div>
+        </aside>
+
+        <div class="fire-results-col">
+          <div class="kpi-grid kpi-grid-4" id="fire-kpi-cards"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Real Net Worth Trajectory (P10, P50, P90) &amp; Life-Cycle Monthly Spending</h3>
+                <p class="card-desc">Top axis: inflation-adjusted net worth ($). Bottom axis: real monthly spending curve vs. traditional fixed withdrawal.</p>
+              </div>
+              <a href="educational.html#fire-lifecycle" class="edu-link-sm">📖 Empirical Basis (Modigliani, Blanchett, U.S. BLS)</a>
+            </div>
+            <div id="chart-fire-sync" class="chart-box chart-xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Public U.S. Capital Allocation, Risk &amp; FIRE Dashboard • Sources: Federal Reserve FRED, Yahoo Finance, and Manual Assets.</span>
+      <span>Strictly educational content — not financial or tax advice. <a href="educational.html" style="color:var(--primary);font-weight:700">Open Educational Guide →</a></span>
+    </div>
+  </footer>
+</body>
+</html>
