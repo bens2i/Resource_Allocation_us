@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "updated_at": "2026-12-10T22:55:15Z",
+    "updated_at": "2026-12-11T22:44:50Z",
     "window_years": 35,
     "base_currency": "USD",
     "risk_free_tax_rate": 0.22,
@@ -99,8 +99,8 @@
       "treynor_ratio": 0.07172156713670545,
       "modigliani_m2": 0.0909917019586065,
       "tax_rate": 0.15,
-      "latest_price": 703.5,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 705.29,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "VTI",
@@ -127,8 +127,8 @@
       "treynor_ratio": 0.06617927775707562,
       "modigliani_m2": 0.07935748594727765,
       "tax_rate": 0.15,
-      "latest_price": 347.49,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 348.38,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "MDY",
@@ -155,8 +155,8 @@
       "treynor_ratio": 0.07155163835851801,
       "modigliani_m2": 0.08266423627273932,
       "tax_rate": 0.15,
-      "latest_price": 644.9,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 645.45,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "IWM",
@@ -183,8 +183,8 @@
       "treynor_ratio": 0.04821490759180155,
       "modigliani_m2": 0.05658664497908167,
       "tax_rate": 0.15,
-      "latest_price": 264.13,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 263.25,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "QQQ",
@@ -211,8 +211,8 @@
       "treynor_ratio": 0.05556825408261053,
       "modigliani_m2": 0.06228717025941043,
       "tax_rate": 0.15,
-      "latest_price": 632.6,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 640.57,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "VYM",
@@ -239,8 +239,8 @@
       "treynor_ratio": 0.07797372607324081,
       "modigliani_m2": 0.08349738585958633,
       "tax_rate": 0.15,
-      "latest_price": 156.64,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 156.12,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "EFA",
@@ -267,8 +267,8 @@
       "treynor_ratio": 0.04343471091260483,
       "modigliani_m2": 0.0505254055357125,
       "tax_rate": 0.15,
-      "latest_price": 98.5,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 98.44,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "EEM",
@@ -295,8 +295,8 @@
       "treynor_ratio": 0.060646631452797486,
       "modigliani_m2": 0.05823614053262827,
       "tax_rate": 0.15,
-      "latest_price": 57.0,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 57.3,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "SHY",
@@ -323,8 +323,8 @@
       "treynor_ratio": 0.0,
       "modigliani_m2": 0.03280802180958761,
       "tax_rate": 0.22,
-      "latest_price": 81.32,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 81.43,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "IEF",
@@ -351,8 +351,8 @@
       "treynor_ratio": 0.0,
       "modigliani_m2": 0.04273979000385559,
       "tax_rate": 0.22,
-      "latest_price": 91.52,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 91.73,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "TLT",
@@ -379,8 +379,8 @@
       "treynor_ratio": -0.1436966860150439,
       "modigliani_m2": 0.027763013484819438,
       "tax_rate": 0.22,
-      "latest_price": 81.55,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 81.78,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "TIP",
@@ -407,8 +407,8 @@
       "treynor_ratio": 0.10907362493418239,
       "modigliani_m2": 0.04719523441808523,
       "tax_rate": 0.22,
-      "latest_price": 104.95,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 104.9,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "AGG",
@@ -435,8 +435,8 @@
       "treynor_ratio": 0.13653151790421128,
       "modigliani_m2": 0.04445234180912811,
       "tax_rate": 0.22,
-      "latest_price": 96.09,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 96.19,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "LQD",
@@ -463,8 +463,8 @@
       "treynor_ratio": 0.10221957796125163,
       "modigliani_m2": 0.05288260777664642,
       "tax_rate": 0.22,
-      "latest_price": 103.75,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 103.79,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "HYG",
@@ -491,8 +491,8 @@
       "treynor_ratio": 0.05258954544509862,
       "modigliani_m2": 0.050211047084968236,
       "tax_rate": 0.22,
-      "latest_price": 75.95,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 76.12,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "MUB",
@@ -519,8 +519,8 @@
       "treynor_ratio": 0.20535432734546838,
       "modigliani_m2": 0.0652662180647713,
       "tax_rate": 0.0,
-      "latest_price": 102.66,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 102.65,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "VNQ",
@@ -547,8 +547,8 @@
       "treynor_ratio": 0.042197710699329,
       "modigliani_m2": 0.044674030476546014,
       "tax_rate": 0.22,
-      "latest_price": 94.43,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 94.86,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "GLD",
@@ -575,8 +575,8 @@
       "treynor_ratio": 0.6021784804623839,
       "modigliani_m2": 0.06671774827500096,
       "tax_rate": 0.22,
-      "latest_price": 338.14,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 340.79,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "DBC",
@@ -603,8 +603,8 @@
       "treynor_ratio": 0.01726160688712567,
       "modigliani_m2": 0.020593982126810705,
       "tax_rate": 0.22,
-      "latest_price": 29.31,
-      "latest_price_date": "2026-12-10"
+      "latest_price": 28.73,
+      "latest_price_date": "2026-12-11"
     },
     {
       "asset_id": "RESIDENTIAL_REAL_ESTATE",
