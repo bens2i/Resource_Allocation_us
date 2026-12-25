@@ -1,7 +1,7 @@
 // Auto-generated from data.json for direct file:// offline browser support
 window.__DASHBOARD_DATA__ = {
   "metadata": {
-    "updated_at": "2026-12-24T22:11:56Z",
+    "updated_at": "2026-12-25T22:08:26Z",
     "window_years": 35,
     "base_currency": "USD",
     "risk_free_tax_rate": 0.22,
@@ -68,7 +68,7 @@ window.__DASHBOARD_DATA__ = {
       "risk_score_0_100": 1.0709207845525042,
       "omega_ratio": 1.0,
       "lpm1_aa": 0.0,
-      "beta_sp500": 0.0011541242589774702,
+      "beta_sp500": 0.001154124258977473,
       "treynor_ratio": 0.0,
       "modigliani_m2": 0.019607271908354543,
       "tax_rate": 0.22,
@@ -628,7 +628,7 @@ window.__DASHBOARD_DATA__ = {
       "risk_score_0_100": 38.762123593749045,
       "omega_ratio": 1.420849827045718,
       "lpm1_aa": 0.09251908285258817,
-      "beta_sp500": -0.008035916169416011,
+      "beta_sp500": -0.008035916169416037,
       "treynor_ratio": 0.0,
       "modigliani_m2": 0.08776744695000326,
       "tax_rate": 0.15
@@ -654,7 +654,7 @@ window.__DASHBOARD_DATA__ = {
       "risk_score_0_100": 1.0215414119915456,
       "omega_ratio": 0.05989541173392686,
       "lpm1_aa": 0.0010370508838692442,
-      "beta_sp500": 0.0010964180460285996,
+      "beta_sp500": 0.0010964180460285994,
       "treynor_ratio": 0.0,
       "modigliani_m2": -0.007083786146874847,
       "tax_rate": 0.22
