@@ -1,7 +1,7 @@
 // Auto-generated from data.json for direct file:// offline browser support
 window.__DASHBOARD_DATA__ = {
   "metadata": {
-    "updated_at": "2026-12-28T22:14:10Z",
+    "updated_at": "2026-12-29T22:12:42Z",
     "window_years": 35,
     "base_currency": "USD",
     "risk_free_tax_rate": 0.22,
@@ -100,8 +100,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.07172156878909569,
       "modigliani_m2": 0.09099170361099654,
       "tax_rate": 0.15,
-      "latest_price": 738.58,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 736.27,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "VTI",
@@ -128,8 +128,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.06617923771698984,
       "modigliani_m2": 0.07935744439511128,
       "tax_rate": 0.15,
-      "latest_price": 363.99,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 362.76,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "MDY",
@@ -156,8 +156,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.07155166513077976,
       "modigliani_m2": 0.08266425801107107,
       "tax_rate": 0.15,
-      "latest_price": 656.94,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 653.49,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "IWM",
@@ -184,8 +184,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.048214917655907207,
       "modigliani_m2": 0.05658665127809451,
       "tax_rate": 0.15,
-      "latest_price": 267.21,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 266.58,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "QQQ",
@@ -212,8 +212,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.05556824426109639,
       "modigliani_m2": 0.06228717744056827,
       "tax_rate": 0.15,
-      "latest_price": 678.67,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 674.72,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "VYM",
@@ -240,8 +240,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.07797370442916243,
       "modigliani_m2": 0.08349734731498568,
       "tax_rate": 0.15,
-      "latest_price": 161.5,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 161.46,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "EFA",
@@ -268,8 +268,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.04343464527261743,
       "modigliani_m2": 0.05052536489444599,
       "tax_rate": 0.15,
-      "latest_price": 100.21,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 99.9,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "EEM",
@@ -296,8 +296,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.06064663171866153,
       "modigliani_m2": 0.058236131006564676,
       "tax_rate": 0.15,
-      "latest_price": 56.77,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 56.73,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "SHY",
@@ -324,8 +324,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.0,
       "modigliani_m2": 0.03280786375279423,
       "tax_rate": 0.22,
-      "latest_price": 81.12,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 81.11,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "IEF",
@@ -352,8 +352,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.0,
       "modigliani_m2": 0.04273980460235998,
       "tax_rate": 0.22,
-      "latest_price": 90.72,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 90.51,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "TLT",
@@ -380,8 +380,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": -0.1436954023091238,
       "modigliani_m2": 0.02776299972327957,
       "tax_rate": 0.22,
-      "latest_price": 79.67,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 79.45,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "TIP",
@@ -408,8 +408,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.10907335900522719,
       "modigliani_m2": 0.04719522293835913,
       "tax_rate": 0.22,
-      "latest_price": 104.19,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 104.04,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "AGG",
@@ -436,8 +436,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.13652961062114885,
       "modigliani_m2": 0.04445246961026135,
       "tax_rate": 0.22,
-      "latest_price": 95.34,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 95.24,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "LQD",
@@ -464,8 +464,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.10221922086902628,
       "modigliani_m2": 0.05288255513540028,
       "tax_rate": 0.22,
-      "latest_price": 102.92,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 102.78,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "HYG",
@@ -492,8 +492,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.052589533607257294,
       "modigliani_m2": 0.05021104866795553,
       "tax_rate": 0.22,
-      "latest_price": 76.29,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 76.28,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "MUB",
@@ -520,8 +520,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.20535390003865187,
       "modigliani_m2": 0.06526619261593156,
       "tax_rate": 0.0,
-      "latest_price": 101.98,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 102.37,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "VNQ",
@@ -548,8 +548,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.042197721895318674,
       "modigliani_m2": 0.04467404269109656,
       "tax_rate": 0.22,
-      "latest_price": 98.08,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 97.44,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "GLD",
@@ -576,8 +576,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.6021722341141377,
       "modigliani_m2": 0.0667177258201235,
       "tax_rate": 0.22,
-      "latest_price": 329.02,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 324.24,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "DBC",
@@ -604,8 +604,8 @@ window.__DASHBOARD_DATA__ = {
       "treynor_ratio": 0.017261589114106777,
       "modigliani_m2": 0.02059397843138092,
       "tax_rate": 0.22,
-      "latest_price": 28.07,
-      "latest_price_date": "2026-12-28"
+      "latest_price": 27.8,
+      "latest_price_date": "2026-12-29"
     },
     {
       "asset_id": "RESIDENTIAL_REAL_ESTATE",
