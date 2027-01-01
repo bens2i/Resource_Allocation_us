@@ -1,7 +1,7 @@
 // Auto-generated from data.json for direct file:// offline browser support
 window.__DASHBOARD_DATA__ = {
   "metadata": {
-    "updated_at": "2026-12-31T22:10:23Z",
+    "updated_at": "2027-01-01T22:08:30Z",
     "window_years": 35,
     "base_currency": "USD",
     "risk_free_tax_rate": 0.22,
